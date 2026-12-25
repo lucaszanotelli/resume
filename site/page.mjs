@@ -37,13 +37,11 @@ function organization([name, entries]) {
     </article>`;
 }
 
-const levels = ['Master', 'Advanced', 'Intermediate', 'Beginner'];
-const byLevel = ([a], [b]) => levels.indexOf(a) - levels.indexOf(b);
-
 const section = (title, items = [], body) =>
   items.length ? `<section><h2>${title}</h2>${body(items)}</section>` : '';
 const facts = (rows) =>
   `<dl>${rows.map(([term, html]) => `<dt>${esc(term)}</dt><dd>${html}</dd>`).join('')}</dl>`;
+const keywords = (items) => facts(items.map((i) => [i.name, esc(i.keywords.join(', '))]));
 
 export default function render(resume, css) {
   const { basics } = resume;
@@ -83,7 +81,7 @@ export default function render(resume, css) {
         addressRegion: basics.location.region,
         addressCountry: basics.location.countryCode,
       },
-      knowsAbout: resume.skills?.map((s) => s.name),
+      knowsAbout: resume.skills?.flatMap((s) => s.keywords),
       knowsLanguage: resume.languages?.map((l) => l.language),
       sameAs: basics.profiles.map((p) => p.url),
     },
@@ -124,23 +122,15 @@ export default function render(resume, css) {
   <main>
     <p class="summary">${esc(basics.summary)}</p>
     ${section('Work experience', work, (list) => list.map(organization).join('\n'))}
-    ${section('Skills', resume.skills, (skills) =>
-      facts(
-        groupBy(skills, 'level')
-          .sort(byLevel)
-          .map(([level, list]) => [
-            level,
-            list
-              .map((s) => esc(s.name) + (s.description ? ` <small>(${esc(s.description)})</small>` : ''))
-              .join(', '),
-          ]),
-      ),
+    ${section('Skills', resume.skills, keywords)}
+    ${section('Certifications', resume.certificates, (list) =>
+      `<article>${list.map((c) => `<h3>${esc(c.name)} <span class="period">${time(c.date)}</span></h3>`).join('\n')}</article>`,
     )}
     ${section('Education', education, (list) => list.map(organization).join('\n'))}
     ${section('Languages', resume.languages, (list) => facts(list.map((l) => [l.language, esc(l.fluency)])))}
     ${section('Projects', projects, (list) => list.map(organization).join('\n'))}
     ${section('Volunteering', volunteer, (list) => list.map(organization).join('\n'))}
-    ${section('Interests', resume.interests, (list) => facts(list.map((i) => [i.name, esc(i.keywords.join(', '))])))}
+    ${section('Interests', resume.interests, keywords)}
   </main>
 </body>
 </html>

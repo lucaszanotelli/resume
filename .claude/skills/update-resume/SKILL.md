@@ -25,12 +25,13 @@ The page, the printed version and the search metadata are all generated from
   title, the others go into the description that search engines show.
 - `work`: `name` (employer), `url`, `position`, `startDate`, `endDate`,
   `summary`, `highlights`. Leave out `endDate` for the current job.
+  Describe a client by sector and size, never by name.
 - `volunteer`: like `work`, with `organization` instead of `name`.
 - `education`: `institution`, `url`, `area`, `startDate`, `endDate`, `courses`.
 - `projects`: `name`, `url`, `description`, `startDate`, `endDate`,
   `highlights`.
-- `skills`: `name`, `level` (Master, Advanced, Intermediate or Beginner) and
-  `description` for a certification.
+- `skills`: `name` (the theme) and `keywords`.
+- `certificates`: `name` and `date`. Remove one when it expires.
 - `languages`: `language`, `fluency`.
 - `interests`: `name`, `keywords`.
 

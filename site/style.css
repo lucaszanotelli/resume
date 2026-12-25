@@ -165,8 +165,7 @@ h4 {
   font-weight: 700;
 }
 
-.period,
-small {
+.period {
   color: var(--soft);
   font-size: 1rem;
   font-weight: 400;
@@ -229,6 +228,7 @@ dd {
     margin-bottom: 0.75rem;
   }
 
+  h3 + h3,
   h4 + h4 {
     margin-top: 0.6rem;
   }

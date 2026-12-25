@@ -23,7 +23,7 @@ test('every value in resume.json is visible on the page', () => {
   assert.deepEqual(missing, []);
 });
 
-test('no entry is missing a date or a level', () => {
+test('no entry is missing a date', () => {
   assert.doesNotMatch(body, /Invalid Date|undefined|NaN/);
 });
 
