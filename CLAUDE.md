@@ -12,8 +12,6 @@ handles the DNS and proxies the site.
 - `site/static/`: files copied as they are (photo, font, favicon)
 - `build.test.mjs`: checks on the finished page
 - `.github/workflows/site.yml`: tests on pull requests, deploys `main`
-- `docs/`: the previous site, live until Pages switches to GitHub Actions.
-  Do not edit it. Delete it once the first Actions deploy is live.
 
 ## Commands
 
