@@ -2,11 +2,12 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "basics": {
     "name": "Lucas Zanotelli dos Santos",
-    "headline": "Data Engineer | AWS/GCP/Azure | Python, Spark, Kafka",
-    "image": "https://avatars0.githubusercontent.com/u/25421866?s=460&u=38f220a2c9c658141804f881c334c594eb1642ac&v=4",
+    "label": "Data Engineer | AWS/GCP/Azure | Python, Spark, Kafka",
+    "image": "https://zanotelli.dev/photo.jpg",
+    "url": "https://zanotelli.dev",
     "email": "lucas@zanotelli.dev",
     "phone": "+55 48 99191-5774",
-    "content": "Proficient in building and optimizing data pipelines using technologies such as Spark, Kafka, and Airflow to efficiently process and store large-scale data sets. Experienced in developing applications with Python, Go, and JavaScript for real-time data analysis and visualization. Demonstrated leadership in implementing scalable and cost-effective data solutions on cloud platforms like AWS, GCP, and Azure, with expertise in BigQuery, Redshift, Databricks, and Snowflake. Skilled in SQL for extracting insights from complex data sets. Recognized for delivering high-quality solutions and contributing to team objectives.",
+    "summary": "Proficient in building and optimizing data pipelines using technologies such as Spark, Kafka, and Airflow to efficiently process and store large-scale data sets. Experienced in developing applications with Python, Go, and JavaScript for real-time data analysis and visualization. Demonstrated leadership in implementing scalable and cost-effective data solutions on cloud platforms like AWS, GCP, and Azure, with expertise in BigQuery, Redshift, Databricks, and Snowflake. Skilled in SQL for extracting insights from complex data sets. Recognized for delivering high-quality solutions and contributing to team objectives.",
     "location": {
       "city": "Florianopolis",
       "countryCode": "BR",
@@ -37,10 +38,10 @@
   ],
   "work": [
     {
-      "company": "Indicium AI",
-      "website": "https://indicium.ai",
+      "name": "Indicium AI",
+      "url": "https://indicium.ai",
       "position": "Tech Lead Data Engineer",
-      "startDate": "2022-01-02",
+      "startDate": "2024-10-02",
       "summary": "Indicium AI is data-driven, specializing in data science, analytics, and AI solutions. Lead engineering teams through hypergrowth while embedding DevOps/DataOps practices.",
       "highlights": [
         "Led the execution of Data Engineering projects, collaborating closely with a team of data analysts, resulting in an increase in data processing efficiency.",
@@ -50,28 +51,28 @@
       ]
     },
     {
-      "company": "Indicium AI",
-      "website": "https://indicium.ai",
+      "name": "Indicium AI",
+      "url": "https://indicium.ai",
       "position": "Team Lead Data Engineer",
       "startDate": "2023-01-02",
       "endDate": "2024-10-01"
     },
     {
-      "company": "Indicium AI",
-      "website": "https://indicium.ai",
+      "name": "Indicium AI",
+      "url": "https://indicium.ai",
       "position": "Data Engineer",
       "startDate": "2022-07-02",
       "endDate": "2023-01-01"
     },
     {
-      "company": "Indicium AI",
-      "website": "https://indicium.ai",
+      "name": "Indicium AI",
+      "url": "https://indicium.ai",
       "position": "Trainee Data Engineer",
       "startDate": "2022-01-02",
       "endDate": "2022-07-01"
     },
     {
-      "company": "mutah",
+      "name": "mutah",
       "position": "Co-Founder",
       "startDate": "2020-01-02",
       "endDate": "2022-06-02",
@@ -82,8 +83,8 @@
       ]
     },
     {
-      "company": "Mazuma Mineira",
-      "website": "https://mazuma.com.br",
+      "name": "Mazuma Mineira",
+      "url": "https://mazuma.com.br",
       "position": "General Manager",
       "startDate": "2016-08-02",
       "endDate": "2019-06-02",
@@ -93,8 +94,8 @@
       ]
     },
     {
-      "company": "CEPED/UFSC",
-      "website": "https://ceped.ufsc.br",
+      "name": "CEPED/UFSC",
+      "url": "https://ceped.ufsc.br",
       "position": "Data Assistant",
       "startDate": "2010-10-02",
       "endDate": "2011-10-02",
@@ -137,6 +138,10 @@
     }
   ],
   "languages": [
+    {
+      "language": "Brazilian Portuguese",
+      "fluency": "Native"
+    },
     {
       "language": "English",
       "fluency": "Advanced"
