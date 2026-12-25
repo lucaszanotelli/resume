@@ -5,8 +5,8 @@ description: Changes what the resume says by editing resume.json, such as a new 
 
 # Update the resume
 
-The page, the timeline, the printed version and the search metadata are all
-generated from `resume.json`, so a content change never needs HTML.
+The page, the printed version and the search metadata are all generated from
+`resume.json`, so a content change never needs HTML.
 
 1. Read `resume.json` and find the entry to change.
 2. Write only what the user said or confirmed. An invented number, date, tool or

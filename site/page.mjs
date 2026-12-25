@@ -2,15 +2,13 @@
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const link = (url, text) => (url ? `<a href="${esc(url)}">${esc(text)}</a>` : esc(text));
-const slug = (s) =>
-  s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 // Without UTC, 2023-01-01 prints as Dec 2022 on a machine in Brazil.
 const month = (date) =>
   new Date(date).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 const time = (date) => `<time datetime="${esc(date)}">${month(date)}</time>`;
 const period = ({ startDate, endDate }) =>
-  `${time(startDate)} to ${endDate ? time(endDate) : 'present'}`;
+  `<span class="period">${time(startDate)} – ${endDate ? time(endDate) : 'Present'}</span>`;
 
 // shortcut: separate stints at one organization share a block, split them if that ever happens
 const groupBy = (entries = [], key) => Object.entries(Object.groupBy(entries, (e) => e[key]));
@@ -21,51 +19,21 @@ const span = (entries) => ({
     : undefined,
 });
 
-function timeline(tracks, now) {
-  const starts = tracks.flatMap(({ groups }) => groups.map(([, entries]) => span(entries).startDate));
-  const firstYear = Number(starts.sort()[0].slice(0, 4));
-  const lastYear = now.getUTCFullYear();
-  const zero = Date.UTC(firstYear, 0);
-  const at = (date) =>
-    `${Math.min(100, ((new Date(date) - zero) / (now - zero)) * 100).toFixed(2)}%`;
-
-  const years = [];
-  const step = Math.ceil((lastYear - firstYear + 1) / 6);
-  for (let y = firstYear; y <= lastYear; y += step) {
-    years.push(`<span style="left:${at(`${y}`)}">${y}</span>`);
-  }
-
-  const rows = ({ kind, groups }) =>
-    groups
-      .map(([name, entries]) => ({ name, ...span(entries) }))
-      .sort((a, b) => a.startDate.localeCompare(b.startDate))
-      .map(
-        (e) => `<li${e.endDate ? '' : ' class="now"'} style="--from:${at(e.startDate)};--to:${at(e.endDate ?? now)}">
-        <a href="#${kind}-${slug(e.name)}">${esc(e.name)}<span class="sr">, ${period(e)}</span></a></li>`,
-      )
-      .join('\n');
-
-  return `<nav class="timeline" aria-label="Career timeline"><div class="plot">
-      <div class="years" aria-hidden="true">${years.join('')}</div>
-      ${tracks.map((t) => `<p>${t.title}</p><ul>${rows(t)}</ul>`).join('\n')}
-    </div></nav>`;
-}
-
-function organization(kind, [name, entries]) {
+function organization([name, entries]) {
   const roles = entries.map((e) => {
     const title = e.position ?? e.area ?? e.description;
     const points = e.highlights ?? e.courses ?? [];
     return [
-      title && `<h4>${esc(title)}${entries.length > 1 ? ` <small>${period(e)}</small>` : ''}</h4>`,
+      title && `<h4>${esc(title)}${entries.length > 1 ? ` ${period(e)}` : ''}</h4>`,
       e.summary && `<p>${esc(e.summary)}</p>`,
       points.length && `<ul>${points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>`,
     ]
       .filter(Boolean)
       .join('\n');
   });
-  return `<article id="${kind}-${slug(name)}">
-      <div><h3>${link(entries[0].url, name)}</h3><p>${period(span(entries))}</p></div>
-      <div>${roles.join('\n')}</div>
+  return `<article>
+      <h3>${link(entries[0].url, name)} ${period(span(entries))}</h3>
+      ${roles.join('\n')}
     </article>`;
 }
 
@@ -77,7 +45,7 @@ const section = (title, items = [], body) =>
 const facts = (rows) =>
   `<dl>${rows.map(([term, html]) => `<dt>${esc(term)}</dt><dd>${html}</dd>`).join('')}</dl>`;
 
-export default function render(resume, css, now = new Date()) {
+export default function render(resume, css) {
   const { basics } = resume;
   const education = groupBy(resume.education, 'institution');
   const work = groupBy(resume.work, 'name');
@@ -141,31 +109,21 @@ export default function render(resume, css, now = new Date()) {
   <script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, '\\u003c')}</script>
 </head>
 <body>
-  <header class="top">
-    <div class="intro">
-      <img src="photo.jpg" alt="${esc(basics.name)}" width="460" height="460">
-      <h1>${esc(basics.name)}</h1>
-      <p class="label">${esc(basics.label)}</p>
-      <p>${job ? `${esc(job.position)} at ${link(job.url, job.name)}<br>` : ''}
-        ${esc(basics.location.city)}, ${esc(basics.location.region)}, ${esc(country)}</p>
-      <ul class="contact">
-        <li><a href="mailto:${esc(basics.email)}">${esc(basics.email)}</a></li>
-        <li><a href="tel:${esc(basics.phone.replace(/[^+\d]/g, ''))}">${esc(basics.phone)}</a></li>
-        ${basics.profiles.map((p) => `<li>${link(p.url, p.network)}</li>`).join('\n')}
-        <li><button type="button" onclick="print()">Save as PDF</button></li>
-      </ul>
-    </div>
-    ${timeline(
-      [
-        { title: 'Education', kind: 'education', groups: education },
-        { title: 'Work', kind: 'work', groups: work },
-        { title: 'Volunteering', kind: 'volunteer', groups: volunteer },
-      ],
-      now,
-    )}
+  <header>
+    <img src="photo.jpg" alt="${esc(basics.name)}" width="460" height="460">
+    <h1>${esc(basics.name)}</h1>
+    <p class="label">${esc(basics.label)}</p>
+    <p class="place">${esc(basics.location.city)}, ${esc(basics.location.region)}, ${esc(country)}</p>
+    <ul class="contact">
+      <li><a href="mailto:${esc(basics.email)}">${esc(basics.email)}</a></li>
+      <li><a href="tel:${esc(basics.phone.replace(/[^+\d]/g, ''))}">${esc(basics.phone)}</a></li>
+      ${basics.profiles.map((p) => `<li>${link(p.url, p.network)}</li>`).join('\n')}
+      <li><button type="button" onclick="print()">Save as PDF</button></li>
+    </ul>
   </header>
   <main>
     <p class="summary">${esc(basics.summary)}</p>
+    ${section('Work experience', work, (list) => list.map(organization).join('\n'))}
     ${section('Skills', resume.skills, (skills) =>
       facts(
         groupBy(skills, 'level')
@@ -178,11 +136,10 @@ export default function render(resume, css, now = new Date()) {
           ]),
       ),
     )}
-    ${section('Work experience', work, (list) => list.map((g) => organization('work', g)).join('\n'))}
-    ${section('Projects', projects, (list) => list.map((g) => organization('project', g)).join('\n'))}
-    ${section('Education', education, (list) => list.map((g) => organization('education', g)).join('\n'))}
-    ${section('Volunteering', volunteer, (list) => list.map((g) => organization('volunteer', g)).join('\n'))}
+    ${section('Education', education, (list) => list.map(organization).join('\n'))}
     ${section('Languages', resume.languages, (list) => facts(list.map((l) => [l.language, esc(l.fluency)])))}
+    ${section('Projects', projects, (list) => list.map(organization).join('\n'))}
+    ${section('Volunteering', volunteer, (list) => list.map(organization).join('\n'))}
     ${section('Interests', resume.interests, (list) => facts(list.map((i) => [i.name, esc(i.keywords.join(', '))])))}
   </main>
 </body>

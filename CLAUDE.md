@@ -7,7 +7,7 @@ handles the DNS and proxies the site.
 ## Layout
 
 - `resume.json`: all content, in the JSON Resume format
-- `site/page.mjs`: HTML template, search metadata and career timeline
+- `site/page.mjs`: HTML template and search metadata
 - `site/style.css`: screen and print styles, inlined into the page
 - `site/static/`: files copied as they are (photo, font, favicon)
 - `build.test.mjs`: checks on the finished page

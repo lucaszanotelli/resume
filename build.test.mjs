@@ -31,7 +31,7 @@ test('dates do not shift with the time zone of the machine', () => {
   process.env.TZ = 'America/Sao_Paulo';
   const job = { name: 'Acme', position: 'Engineer', startDate: '2022-07-01', endDate: '2023-01-01' };
   const text = render({ ...resume, work: [job] }, '').replace(/<[^>]+>/g, '');
-  assert.match(text, /Jul 2022 to Jan 2023/);
+  assert.match(text, /Jul 2022 – Jan 2023/);
 });
 
 test('search engines get a title, a description and structured data', () => {
@@ -48,10 +48,9 @@ test('search engines get a title, a description and structured data', () => {
   assert.ok(!json.includes(resume.basics.email) && !json.includes(resume.basics.phone));
 });
 
-test('local files and anchors exist', () => {
-  const files = [...html.matchAll(/(?:src|href)="(?!https?:|mailto:|tel:|#)([^"]+)"|url\(([^)]+)\)/g)];
+test('local files exist', () => {
+  const files = [...html.matchAll(/(?:src|href)="(?!https?:|mailto:|tel:)([^"]+)"|url\(([^)]+)\)/g)];
   for (const [, attribute, css] of files) assert.ok(existsSync(`dist/${attribute ?? css}`), attribute ?? css);
-  for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`), id);
 });
 
 test('text from resume.json cannot inject HTML', () => {

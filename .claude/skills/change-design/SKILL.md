@@ -1,6 +1,6 @@
 ---
 name: change-design
-description: Changes how the resume site looks, reads or ranks, covering layout, colors, type, timeline, section order, phone and print versions, page title, search metadata and link previews. Use it for any visual, readability or SEO request about the site, including Portuguese ones like "muda o layout", "deixa mais bonito", "tá ruim no celular", "arruma o PDF" or "melhora o SEO".
+description: Changes how the resume site looks, reads or ranks, covering layout, colors, type, section order, phone and print versions, page title, search metadata and link previews. Use it for any visual, readability or SEO request about the site, including Portuguese ones like "muda o layout", "deixa mais bonito", "tá ruim no celular", "arruma o PDF" or "melhora o SEO".
 ---
 
 # Change the design
@@ -12,11 +12,12 @@ photo, font and favicon in `site/static/`.
 
 - The reader has less than a minute and is often on a phone. The first screen
   answers who, what, where and how to get in touch.
-- The career timeline is the one bold element. It is drawn to scale from
-  `resume.json`, like the run chart of a data pipeline. Everything else stays
-  quiet so it stands out.
-- Yellow means "current" and nothing else.
-- Archivo is the only typeface, in its wide cut for the name and headings.
+- The layout is simple and familiar on purpose: one light column, name and
+  contact on top, experience next, bold titles on the left and dates on the
+  right. An earlier version opened with a chart of the career on a dark band,
+  and it was confusing to read. Show drafts before trying something bolder.
+- Lines of text stay near 75 characters at most.
+- Archivo is the only typeface.
 - The printed version gets forwarded and read by parsers: dark text on white,
   one reading order, two A4 pages at most.
 
@@ -31,6 +32,5 @@ photo, font and favicon in `site/static/`.
 1. Run `node --test`.
 2. Run `.claude/skills/change-design/shots.sh`.
 3. Open `shots/desktop.png`, `shots/phone.png` and `shots/print.pdf` and look at
-   each one. Check for text that overflows, labels that collide and dates that
-   wrap badly.
+   each one. Check for text that overflows and dates that wrap badly.
 4. Send the user the renders that changed.
