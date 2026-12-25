@@ -1,28 +1,44 @@
-# JSON-Based CV Repository
+# zanotelli.dev
 
-This repository stores my CV in a structured JSON format, leveraging the
-[JSON Resume](https://github.com/jsonresume) standard for easy maintenance
-and customization. The CV is hosted on **GitHub Pages**
-and can be viewed live at [zanotelli.dev](https://zanotelli.dev).
+My resume as data. [`resume.json`](resume.json) follows the
+[JSON Resume](https://jsonresume.org) standard, a small Node script turns it
+into one static page, and GitHub Actions publishes it to
+[zanotelli.dev](https://zanotelli.dev).
 
-## Key Features
+## How it works
 
-- **JSON Format**: The CV is written in JSON, making it highly portable
-and easy to update.
-- **Themed Output**: Utilizes the [resumed](https://github.com/rbardini/resumed)
-tool to export the CV into a beautifully formatted HTML page
-using the `stackoverflow` theme.
-- **Hosting**: Deployed on GitHub Pages for seamless online access.
+- `resume.json` holds all the content.
+- `site/` holds the page template, the styles and the static files.
+- `build.mjs` writes the finished site to `dist/`.
+- `build.test.mjs` checks the result: no resume value goes missing, dates are
+  right in any time zone, and search engines get what they need.
+- `.github/workflows/site.yml` runs the tests on every pull request and
+  deploys `main` to GitHub Pages.
 
-## How to Update/Run
+There is nothing to install besides Node 22 or newer.
 
-To generate or update the CV, use the following command:
+## Commands
 
 ```bash
-resumed render resume.json --output docs/index.html
---theme jsonresume-theme-stackoverflow
+node build.mjs                          # build the site into dist/
+node --test                             # build it and check the result
+.claude/skills/change-design/shots.sh   # desktop, phone and print renders
+.claude/skills/publish-site/ci.sh       # run the GitHub workflow in Docker
 ```
 
-This project is ideal for developers looking to manage
-their resumes programmatically and showcase them
-in a clean, professional format.
+The last two need Docker, and the last one also needs
+[act](https://nektosact.com) 0.2.99 or newer as a GitHub CLI extension:
+`gh extension install nektos/gh-act`.
+
+## Working with Claude Code
+
+`CLAUDE.md` explains the repository, and three skills cover the usual work:
+
+- `/update-resume` changes what the resume says.
+- `/change-design` changes how the page looks, reads and ranks.
+- `/publish-site` runs the CI locally, publishes and checks the live site.
+
+## Credits
+
+The typeface is [Archivo](https://github.com/Omnibus-Type/Archivo), under the
+SIL Open Font License.

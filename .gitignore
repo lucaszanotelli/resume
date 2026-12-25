@@ -17,3 +17,7 @@ _site/
 # Details at https://github.com/github/pages-gem/issues/768
 Gemfile.lock
 **/.DS_Store
+
+# Built site and local screenshots
+dist/
+shots/
