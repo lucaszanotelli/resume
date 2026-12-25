@@ -29,8 +29,7 @@ If the site did not change, check where Pages publishes from:
 gh api 'repos/{owner}/{repo}/pages' --jq .build_type
 ```
 
-It has to be `workflow`. With `legacy`, Pages still serves the old `docs/`
-folder, and switching it is the user's decision.
+It has to be `workflow`. Switching it is the user's decision.
 
 To undo a release, revert its commit on `main`. That deploys the previous
 version again.
